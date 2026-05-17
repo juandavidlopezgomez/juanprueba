@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JuanPrueba · Multi-language Demo</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">▶_</span>
+      <h1>juanprueba</h1>
+    </div>
+    <p class="tagline">Proyecto demo multi-lenguaje · corre en 404.dev sin servidor</p>
+    <div class="badges">
+      <span class="badge badge-php">PHP 8.2</span>
+      <span class="badge badge-js">JavaScript</span>
+      <span class="badge badge-html">HTML / CSS</span>
+      <span class="badge badge-sql">SQLite</span>
+      <span class="badge badge-py">Python (snippet)</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección 1: Todo List interactivo -->
+    <section class="card">
+      <h2>📋 Todo List (HTML + JS + PHP + SQLite)</h2>
+      <p class="muted">Frontend en HTML/JS, backend en PHP, DB en SQLite. Todo en el browser via WordPress Playground.</p>
+
+      <form id="task-form">
+        <input id="task-input" type="text" placeholder="Nueva tarea…" required autofocus />
+        <button type="submit">+ Agregar</button>
+      </form>
+
+      <ul id="task-list" class="task-list">
+        <li class="loading">Cargando tareas…</li>
+      </ul>
+    </section>
+
+    <!-- Sección 2: Stats del servidor -->
+    <section class="card">
+      <h2>📊 Stats del servidor (PHP)</h2>
+      <pre id="stats-box" class="stats">Pidiendo info al backend…</pre>
+    </section>
+
+    <!-- Sección 3: Snippets de código -->
+    <section class="card">
+      <h2>🐍 Snippet Python — quicksort</h2>
+      <p class="muted">Este código está acá solo de muestra. Python no corre en navegador para apps server-side.</p>
+      <pre class="code"><code>def quicksort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    left  = [x for x in arr if x &lt; pivot]
+    mid   = [x for x in arr if x == pivot]
+    right = [x for x in arr if x &gt; pivot]
+    return quicksort(left) + mid + quicksort(right)
+
+print(quicksort([3, 6, 8, 10, 1, 2, 1]))
+# → [1, 1, 2, 3, 6, 8, 10]
+</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>🦀 Snippet Rust — fibonacci</h2>
+      <pre class="code"><code>fn fib(n: u32) -&gt; u64 {
+    match n {
+        0 =&gt; 0,
+        1 =&gt; 1,
+        _ =&gt; fib(n - 1) + fib(n - 2),
+    }
+}
+
+fn main() {
+    for i in 0..10 {
+        println!("fib({}) = {}", i, fib(i));
+    }
+}
+</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>🌐 API Endpoints (PHP)</h2>
+      <ul class="api-list">
+        <li><code>GET /api/tasks.php</code> — Lista todas las tareas</li>
+        <li><code>POST /api/tasks.php</code> — Crea una tarea (body: <code>{ "text": "..." }</code>)</li>
+        <li><code>DELETE /api/tasks.php?id=N</code> — Borra la tarea N</li>
+        <li><code>POST /api/tasks.php?toggle=N</code> — Marca/desmarca como completa</li>
+        <li><code>GET /api/stats.php</code> — Info del servidor PHP + count de filas</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Hecho por <strong>@juandavidlopezgomez</strong> ·
+      <a href="https://github.com/juandavidlopezgomez/juanprueba" target="_blank">código en GitHub</a> ·
+      <a href="https://404.dev/r/juandavidlopezgomez/juanprueba">abrir en 404.dev</a>
+    </p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

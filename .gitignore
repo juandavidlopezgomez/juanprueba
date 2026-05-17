@@ -1,0 +1,22 @@
+.env
+.env.local
+.env.production
+
+# SQLite database file (se regenera del seed.sql)
+database/juanprueba.db
+database/*.db
+
+# Logs
+*.log
+logs/
+tmp/
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Dependencias
+node_modules/
+vendor/
+__pycache__/

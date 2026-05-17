@@ -1,0 +1,62 @@
+{
+  "$schema": "https://404.dev/schema/v1.json",
+  "version": 1,
+
+  "name": "juanprueba",
+  "description": "Demo multi-lenguaje: HTML + JS + PHP + SQLite + snippets de Python y Rust. Corre 100% en navegador via 404.dev sin servidor.",
+  "emoji": "🧪",
+
+  "runtime": {
+    "language": "PHP",
+    "version": "8.2",
+    "framework": "vanilla",
+    "engine": "wordpress-playground"
+  },
+
+  "entry": {
+    "primary": "index.html",
+    "fallback": "api/stats.php",
+    "api_base": "/api"
+  },
+
+  "source": {
+    "branch": "main",
+    "include": ["index.html", "assets/**", "api/**", "database/**"],
+    "exclude": [".git", "node_modules", "*.log", ".env"]
+  },
+
+  "database": {
+    "type": "sqlite",
+    "seed_file": "database/seed.sql",
+    "name": "juanprueba.db",
+    "original_type": "mysql"
+  },
+
+  "env": {
+    "example_file": ".404dev/env.example",
+    "required": [],
+    "optional": []
+  },
+
+  "build": {
+    "bootstrap": ".404dev/bootstrap.sh",
+    "install_command": null,
+    "build_command": null,
+    "needs_node": false,
+    "needs_composer": false
+  },
+
+  "preview": {
+    "viewport": { "width": 1280, "height": 800 },
+    "wait_for_selector": "main",
+    "snapshot": null
+  },
+
+  "metadata": {
+    "tags": ["side-project", "aprendiendo"],
+    "deployed_url": null,
+    "live_demo": true,
+    "generated_by": "claude-code",
+    "generated_at": "2026-05-16"
+  }
+}
